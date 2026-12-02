@@ -1,0 +1,37 @@
+Public Class Form1
+
+
+    ''' This vaiable Is for login it tracks every failed attempts
+    Private failedAttemps As Integer = 0
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+
+        '''Code Block of Button1 (Login)
+        If String.IsNullOrWhiteSpace(TextBox1.Text) OrElse String.IsNullOrWhiteSpace(TextBox2.Text) Then
+            MessageBox.Show("Please enter both Username and Password")
+            Return
+        End If
+
+        If TextBox2.Text.Length < 8 Then
+            MessageBox.Show("Password must be at least 8 characters long.")
+            Return
+        End If
+
+
+        '''Starts of validation
+        If TextBox1.Text = "admin" AndAlso TextBox2.Text = "admin123456" Then
+            MessageBox.Show("Login Successful")
+        Else
+            failedAttemps += 1
+            Dim remaining As Integer = 3 - failedAttemps
+            Label1.Text = "Attempts left: " & remaining
+            MessageBox.Show("Login Failed. Attempts left: " & remaining)
+            '''Show user that numbers of consecutive failed attempts shows lock of account
+            '''Compute the Attempts of the user
+            If failedAttemps >= 3 Then
+                MessageBox.Show("Account Locked. Contact Administrator.")
+                Application.Exit() '''Exit application when reach the limit of failed attempts
+            End If
+        End If
+    End Sub
+End Class
